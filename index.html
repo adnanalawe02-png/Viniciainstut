@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معهد فينيسيا الدولي للغات والعلوم المتقدمة - اختبارات تحديد المستوى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1b263b;
+            --secondary: #415a77;
+            --accent: #c5a059;
+            --bg-color: #f4f1ea;
+            --card-bg: #ffffff;
+            --text-color: #2b2d42;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            background-image: radial-gradient(#d3cbbd 1px, transparent 1px);
+            background-size: 24px 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 20px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--accent);
+            max-width: 800px;
+            width: 100%;
+        }
+        header h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        header h2 {
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 400;
+        }
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            margin-bottom: 5px;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .level-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .level-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .info-box {
+            background: #fdfcf7;
+            border: 1px solid #e3decb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background: #b08d48;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .timer {
+            background: #ff4d4d;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .question-container {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        .question-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .options-list {
+            list-style: none;
+        }
+        .option-item {
+            background: #faf8f5;
+            border: 1px solid #e6e1d6;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: block;
+            transition: 0.2s;
+        }
+        .option-item:hover {
+            background: #f0ece1;
+            border-color: var(--accent);
+        }
+        .option-item input {
+            margin-left: 10px;
+        }
+        .cert-container {
+            width: 1000px;
+            height: 700px;
+            background: #fff;
+            border: 12px solid #2b2d42;
+            position: relative;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            margin: 20px auto;
+            display: none;
+            background-color: #fdfbf7;
+        }
+        .cert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 15px;
+        }
+        .cert-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            object-fit: cover;
+        }
+        .cert-title-area {
+            text-align: center;
+            flex-grow: 1;
+        }
+        .cert-title-area h2 {
+            color: var(--primary);
+            font-size: 26px;
+            font-weight: 900;
+        }
+        .cert-title-area h3 {
+            color: var(--secondary);
+            font-size: 13px;
+            font-weight: 400;
+        }
+        .cert-contact {
+            font-size: 11px;
+            color: #555;
+            text-align: left;
+            line-height: 1.4;
+        }
+        .cert-body {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .cert-body h1 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+        .cert-body p {
+            font-size: 18px;
+            color: #444;
+            line-height: 2.2;
+        }
+        .student-name-highlight {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--accent);
+            border-bottom: 2px dashed var(--accent);
+            padding: 0 15px;
+            display: inline-block;
+        }
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 70px;
+            padding: 0 30px;
+        }
+        .signature-box {
+            text-align: center;
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .signature-line {
+            width: 150px;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+            margin-bottom: 5px;
+        }
+        .cert-seal-corner {
+            position: absolute;
+            bottom: 30px;
+            left: 50px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--accent);
+            font-weight: 700;
+            transform: rotate(-15deg);
+        }
+        .hidden { display: none !important; }
+        .print-btn {
+            background: #2b2d42;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-box, #certificate-box * { visibility: visible; }
+            #certificate-box { position: absolute; left: 0; top: 0; width: 100%; margin: 0; border: none; box-shadow: none; }
+            .print-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="1000149115.png" alt="شعار المعهد" class="logo-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><circle cx=\'40\' cy=\'40\' r=\'38\' fill=\'#1b263b\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'#c5a059\' font-size=\'14\' font-weight=\'bold\'>VI</text></svg>'">
+        <h1>معهد فينيسيا الدولي للغات والعلوم المتقدمة</h1>
+        <h2>Venicia International Institute for Languages and Advanced Sciences</h2>
+    </header>
+
+    <div class="container" id="welcome-screen">
+        <h2 style="color: var(--primary); margin-bottom: 15px; text-align: center;">اختر مستوى اختبار تحديد المستوى</h2>
+        <div class="info-box">
+            مرحباً بك في منصة الاختبارات المعتمدة. يتكون كل اختبار من <strong>20 سؤالاً</strong> ومدة أقصاها <strong>30 دقيقة</strong>. بعد الاجتياز بنجاح، سيتم إصدار شهادة إنجاز معتمدة تحمل توقيعات السادة المشرفين.
+        </div>
+        <div class="form-group">
+            <label for="student-name">الاسم الكامل للطالب (كما سيظهر في الشهادة):</label>
+            <input type="text" id="student-name" placeholder="أدخل اسمك الثلاثي هنا..." required>
+        </div>
+        <div class="levels-grid">
+            <button class="level-btn" onclick="startQuiz('A1')">A1</button>
+            <button class="level-btn" onclick="startQuiz('A2')">A2</button>
+            <button class="level-btn" onclick="startQuiz('B1')">B1</button>
+            <button class="level-btn" onclick="startQuiz('B2')">B2</button>
+            <button class="level-btn" onclick="startQuiz('C1')">C1</button>
+            <button class="level-btn" onclick="startQuiz('C2')">C2</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="quiz-screen">
+        <div class="quiz-header">
+            <h3 id="quiz-title-level">اختبار المستوى</h3>
+            <div class="timer" id="timer">30:00</div>
+        </div>
+        <div id="questions-container"></div>
+        <button class="btn-primary" onclick="submitQuiz()">إنهاء الاختبار وإرسال الإجابات</button>
+    </div>
+
+    <div class="container hidden" id="result-screen" style="text-align: center;">
+        <h2 style="color: var(--primary); margin-bottom: 15px;">نتيجة الاختبار</h2>
+        <div id="result-details" style="font-size: 18px; margin-bottom: 25px; line-height: 1.8;"></div>
+        <button class="btn-primary" id="show-cert-btn" onclick="showCertificate()">عرض وتحميل الشهادة المعتمدة</button>
+    </div>
+
+    <!-- شهادة الإنجاز -->
+    <div class="cert-container" id="certificate-box">
+        <div class="cert-header">
+            <img src="1000149115.png" class="cert-logo" alt="Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'90\' height=\'90\'><circle cx=\'45\' cy=\'45\' r=\'43\' fill=\'#1b263b\'/><text x=\'50%\' y=\'55%\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'#c5a059\' font-size=\'16\' font-weight=\'bold\'>VI</text></svg>'">
+            <div class="cert-title-area">
+                <h2>معهد فينيسيا الدولي للغات والعلوم المتقدمة</h2>
+                <h3>Venicia International Institute for Languages and Advanced Sciences</h3>
+            </div>
+            <div class="cert-contact">
+                الفرع الثاني: حلب - دوار صلاح الدين<br>
+                veniciainstitute@gmail.com
+            </div>
+        </div>
+        
+        <div class="cert-body">
+            <h1>شهادة إنجاز واجتياز</h1>
+            <p>نشهد بأن الطالب(ة): <span class="student-name-highlight" id="cert-name">---</span></p>
+            <p>قد أتم بنجاح دورة واختبار في اللغة الإنجليزية: <strong>المستوى <span id="cert-level">---</span></strong></p>
+            <p>وبمعدل قدره (<span id="cert-score">---</span>%) درجة مئوية وبتقدير (<span id="cert-grade">---</span>)</p>
+        </div>
+
+        <div class="cert-footer">
+            <div class="signature-box">
+                عزت يوسف
+                <div class="signature-line"></div>
+            </div>
+            <div class="signature-box">
+                نبهان سعدو
+                <div class="signature-line"></div>
+            </div>
+            <div class="signature-box">
+                عبدالرحمن الزين
+                <div class="signature-line"></div>
+            </div>
+        </div>
+
+        <div class="cert-seal-corner">
+            VENICIA<br>INSTITUTE<br>2001
+        </div>
+    </div>
+    
+    <div style="text-align:center;">
+        <button class="print-btn hidden" id="print-cert-btn" onclick="window.print()">طباعة أو حفظ الشهادة (PDF)</button>
+    </div>
+
+    <script>
+        const questionsData = {
+            'A1': [
+                {q: "Choose the correct verb: 'She ___ a student.'", options: ["is", "am", "are", "be"], answer: 0},
+                {q: "Complete: 'They ___ from Spain.'", options: ["is", "am", "are", "be"], answer: 2},
+                {q: "Choose the correct article: 'I have ___ apple.'", options: ["a", "an", "the", "some"], answer: 1},
+                {q: "Complete: 'He ___ English every day.'", options: ["study", "studies", "studying", "studied"], answer: 1},
+                {q: "Choose the negative form: 'I ___ like coffee.'", options: ["don't", "doesn't", "isn't", "aren't"], answer: 0},
+                {q: "Complete: 'Where ___ you live?'", options: ["is", "do", "does", "are"], answer: 1},
+                {q: "Choose the correct plural: 'One cat, two ___.'", options: ["cats", "cat", "cates", "caties"], answer: 0},
+                {q: "Complete: 'This is ___ book.'", options: ["my", "I", "me", "mine"], answer: 0},
+                {q: "Choose the correct time preposition: 'The class starts ___ 9 AM.'", options: ["in", "on", "at", "by"], answer: 2},
+                {q: "Complete: 'There ___ three books on the table.'", options: ["is", "are", "am", "be"], answer: 1},
+                {q: "Choose the correct pronoun: '___ is my brother, John.'", options: ["He", "She", "It", "They"], answer: 0},
+                {q: "Complete: 'What ___ your name?'", options: ["are", "is", "am", "be"], answer: 1},
+                {q: "Choose the correct adjective: 'The sun is ___ today.'", options: ["cold", "hot", "rainy", "snowy"], answer: 1},
+                {q: "Complete: 'We ___ dinner now.'", options: ["eat", "eating", "are eating", "ate"], answer: 2},
+                {q: "Choose the past form of 'go':", options: ["goed", "went", "gone", "going"], answer: 1},
+                {q: "Complete: 'Can you ___ Arabic?'", options: ["speak", "speaks", "speaking", "spoke"], answer: 0},
+                {q: "Choose the correct color: 'The grass is ___.'", options: ["red", "blue", "green", "yellow"], answer: 2},
+                {q: "Complete: 'How ___ are you? - I am 20 years old.'", options: ["old", "many", "much", "long"], answer: 0},
+                {q: "Choose the correct modal: 'Birds ___ fly.'", options: ["can", "can't", "mustn't", "shouldn't"], answer: 0},
+                {q: "Complete: 'Goodbye, see you ___ tomorrow.'", options: ["in", "on", "at", "-"], answer: 3}
+            ],
+            'A2': [
+                {q: "Choose the correct past tense: 'Yesterday, I ___ to the cinema.'", options: ["go", "goed", "went", "gone"], answer: 2},
+                {q: "Complete: 'She is ___ than her sister.'", options: ["tall", "taller", "tallest", "more tall"], answer: 1},
+                {q: "Choose the correct modal: 'You ___ smoke in the hospital.'", options: ["must", "mustn't", "can", "should"], answer: 1},
+                {q: "Complete: 'Have you ever ___ to London?'", options: ["be", "was", "been", "go"], answer: 2},
+                {q: "Choose the correct future form: 'Tomorrow, I ___ visit my grandparents.'", options: ["will", "am going to", "going", "went"], answer: 1},
+                {q: "Complete: 'He is the ___ student in the class.'", options: ["smart", "smarter", "smartest", "more smart"], answer: 2},
+                {q: "Choose the correct preposition: 'The keys are ___ the table.'", options: ["in", "on", "at", "under"], answer: 1},
+                {q: "Complete: 'While I was reading, the phone ___.'", options: ["ring", "rang", "ringing", "was ringing"], answer: 1},
+                {q: "Choose the correct quantifier: 'How ___ water do we need?'", options: ["many", "much", "few", "any"], answer: 1},
+                {q: "Complete: 'She works ___ a nurse.'", options: ["like", "as", "how", "such"], answer: 1},
+                {q: "Choose the correct past continuous: 'At 8 PM yesterday, I ___ TV.'", options: ["watched", "was watching", "watch", "am watching"], answer: 1},
+                {q: "Complete: 'I haven't finished my homework ___.'", options: ["already", "yet", "still", "just"], answer: 1},
+                {q: "Choose the correct comparative: 'This car is ___ than that one.'", options: ["expensive", "more expensive", "most expensive", "expensiver"], answer: 1},
+                {q: "Complete: 'She enjoys ___ books.'", options: ["read", "to read", "reading", "readed"], answer: 2},
+                {q: "Choose the correct pronoun: 'This is the boy ___ won the race.'", options: ["which", "who", "where", "whose"], answer: 1},
+                {q: "Complete: 'If it rains, I ___ stay at home.'", options: ["stay", "will stay", "stayed", "would stay"], answer: 1},
+                {q: "Choose the correct adjective ending: 'I am very ___ in science.'", options: ["interest", "interesting", "interested", "interestingly"], answer: 2},
+                {q: "Complete: 'He drives very ___.'", options: ["careful", "carefully", "care", "careless"], answer: 1},
+                {q: "Choose the correct word: 'I have known him ___ five years.'", options: ["since", "for", "during", "from"], answer: 1},
+                {q: "Complete: 'She sings ___ than her sister.'", options: ["good", "better", "best", "well"], answer: 1}
+            ],
+            'B1': [
+                {q: "Choose the correct passive voice: 'Shakespeare ___ Hamlet.'", options: ["Wrote", "Was written by", "Writes", "Has written"], answer: 1},
+                {q: "Complete with the correct modal of deduction: 'She isn't answering her phone; she ___ be busy.'", options: ["Can", "Must", "Can't", "Won't"], answer: 1},
+                {q: "Choose the correct relative clause: 'I bought a new car ___ is very fast.'", options: ["Who", "Which", "Where", "Whose"], answer: 1},
+                {q: "Complete the second conditional: 'If I won the lottery, I ___ a big house.'", options: ["Buy", "Will buy", "Would buy", "Bought"], answer: 2},
+                {q: "Choose the correct reported speech: He said, 'I am tired.' -> He said that he ___ tired.", options: ["Am", "Is", "Was", "Has been"], answer: 2},
+                {q: "Complete with gerund or infinitive: 'I enjoy ___ books in my free time.'", options: ["Read", "To read", "Reading", "Readed"], answer: 2},
+                {q: "Choose the phrasal verb meaning 'to postpone': 'We need to ___ off the meeting.'", options: ["Take", "Put", "Give", "Turn"], answer: 1},
+                {q: "Complete with the correct linker: '___ it was raining, we went for a walk.'", options: ["Because", "Although", "Despite", "However"], answer: 1},
+                {q: "Choose the present perfect continuous: 'I ___ for two hours.'", options: ["Have waited", "Have been waiting", "Am waiting", "Waited"], answer: 1},
+                {q: "Complete the sentence: 'This is the best movie I have ___ seen.'", options: ["Yet", "Still", "Ever", "Already"], answer: 2},
+                {q: "Choose the correct preposition: 'She is afraid ___ spiders.'", options: ["From", "Of", "In", "At"], answer: 1},
+                {q: "Complete the third conditional: 'If I had studied harder, I ___ the exam.'", options: ["Pass", "Would pass", "Would have passed", "Passed"], answer: 2},
+                {q: "Choose the correct causative: 'I need to ___ my hair cut.'", options: ["Have", "Get", "Make", "Do"], answer: 1},
+                {q: "Complete: 'He asked me where ___.'", options: ["Do I live", "I lived", "Lived I", "Did I live"], answer: 1},
+                {q: "Choose the correct word: 'The weather was terrible; ___, we enjoyed the trip.'", options: ["Because", "However", "Moreover", "Unless"], answer: 1},
+                {q: "Complete: 'I wish I ___ speak fluent Spanish.'", options: ["Can", "Could", "Will", "Have"], answer: 1},
+                {q: "Choose the correct adjective ending: 'The book was very ___. I couldn't put it down.'", options: ["Bored", "Exciting", "Excited", "Bore"], answer: 1},
+                {q: "Complete: 'She accused him ___ stealing her pen.'", options: ["For", "Of", "To", "In"], answer: 1},
+                {q: "Choose the correct synonym for 'intelligent':", options: ["Lazy", "Smart", "Angry", "Sad"], answer: 1},
+                {q: "Complete: 'By this time next year, I ___ graduated.'", options: ["Will", "Will have", "Have", "Had"], answer: 1}
+            ],
+            'B2': [
+                {q: "Choose the correct advanced conditional: 'Had I known about the traffic, I ___ another route.'", options: ["Take", "Would take", "Would have taken", "Had taken"], answer: 2},
+                {q: "Complete with the correct phrasal verb: 'The company decided to ___ down the offer.'", options: ["Turn", "Look", "Bring", "Make"], answer: 0},
+                {q: "Choose the correct inversion: 'Hardly had I closed the door ___ the phone started ringing.'", options: ["Than", "When", "Then", "As"], answer: 1},
+                {q: "Complete with the correct linker: '___ the bad weather, the flight was not delayed.'", options: ["Although", "Despite", "Because", "However"], answer: 1},
+                {q: "Choose the correct advanced passive: 'He is rumored ___ a new project.'", options: ["Start", "To be starting", "Starting", "Started"], answer: 1},
+                {q: "Complete with the correct relative pronoun: 'The scientist, ___ research changed the medical field, won the award.'", options: ["Who", "Whose", "Which", "Whom"], answer: 1},
+                {q: "Choose the correct modal of deduction in the past: 'She looked very happy; she ___ won.'", options: ["Can have", "Must have", "Might not have", "Should have"], answer: 1},
+                {q: "Complete: 'It's high time we ___ action to protect the environment.'", options: ["Take", "Took", "Taken", "Taking"], answer: 1},
+                {q: "Choose the correct collocation: 'She made a strong ___ for changing the policy.'", options: ["Argument", "Discussion", "Talk", "Speech"], answer: 0},
+                {q: "Complete with the correct subjunctive: 'The manager insisted that the report ___ submitted by Friday.'", options: ["Is", "Be", "Was", "Has been"], answer: 1},
+                {q: "Choose the correct prefix for 'responsible':", options: ["Unresponsible", "Irresponsible", "Imresponsible", "Inresponsible"], answer: 1},
+                {q: "Complete: 'Scarcely had we arrived at the beach ___ it started to rain.'", options: ["Then", "When", "Than", "After"], answer: 1},
+                {q: "Choose the correct idiom: 'He accidentally let the ___ out of the bag.'", options: ["Cat", "Dog", "Bird", "Fish"], answer: 0},
+                {q: "Complete: 'No sooner had I stepped outside ___ a heavy storm began.'", options: ["When", "Than", "Then", "As"], answer: 1},
+                {q: "Choose the correct prepositional phrase: 'The project was completed ___ schedule.'", options: ["In", "Ahead of", "On of", "At"], answer: 1},
+                {q: "Complete: 'Little ___ that the decision would change his life.'", options: ["He knew", "Did he know", "He knows", "Does he know"], answer: 1},
+                {q: "Choose the correct adjective: 'His explanation was so ___ that nobody understood.'", options: ["Confused", "Confusing", "Confusion", "Confuse"], answer: 1},
+                {q: "Complete: 'I’d rather you ___ use my laptop without asking.'", options: ["Don't", "Didn't", "Haven't", "Won't"], answer: 1},
+                {q: "Choose the correct synonym for 'ubiquitous':", options: ["Rare", "Found everywhere", "Unique", "Hidden"], answer: 1},
+                {q: "Complete: 'By the time he finishes his thesis, he ___ on it for three years.'", options: ["Will work", "Will have been working", "Is working", "Has worked"], answer: 1}
+            ],
+            'C1': [
+                {q: "Choose the correct advanced structure: '___ had the meeting commenced than a heated debate ensued.'", options: ["Scarcely", "No sooner", "Hardly", "Barely"], answer: 1},
+                {q: "Complete with the correct idiom: 'When the crisis hit, she decided to ___ the bullet.'", options: ["Face", "Bite", "Swallow", "Take"], answer: 1},
+                {q: "Choose the correct cleft sentence: '___ that caused the system failure.'", options: ["It was the software update", "The software update is what", "What was the software update", "There was the update"], answer: 0},
+                {q: "Complete with advanced connector: '___ of his academic brilliance, he struggled with public speaking.'", options: ["Despite", "Notwithstanding", "Although", "However"], answer: 1},
+                {q: "Choose the correct inversion of condition: '___ any further complications arise, please notify the board.'", options: ["Should", "Had", "Were", "If"], answer: 0},
+                {q: "Complete the collocation: 'The proposal drew a sharp ___ from the opposing committee.'", options: ["Response", "Rebuttal", "Answer", "Reply"], answer: 1},
+                {q: "Choose the correct participle clause: '___ the risks involved, the director proceeded.'", options: ["Knowing", "Cognizant of", "Known", "To know"], answer: 1},
+                {q: "Complete with subjunctive: 'It is imperative that every candidate ___ their application prior to the deadline.'", options: ["Submits", "Submit", "Submitted", "Will submit"], answer: 1},
+                {q: "Choose the correct synonym for 'ephemeral':", options: ["Permanent", "Transient", "Eternal", "Complex"], answer: 1},
+                {q: "Complete with phrasal verb: 'The noise of traffic began to ___ away.'", options: ["Fade", "Drop", "Wear", "Die"], answer: 0},
+                {q: "Choose the correct fixed expression: 'He was completely taken ___ by the announcement.'", options: ["Off", "Aback", "Down", "Over"], answer: 1},
+                {q: "Complete: 'Much ___ I respect his opinion, I cannot agree with this strategy.'", options: ["Although", "As", "However", "While"], answer: 1},
+                {q: "Choose advanced modal: 'He ___ have informed us about the itinerary changes.'", options: ["Should", "Must", "Would", "Can"], answer: 0},
+                {q: "Complete prepositional collocation: 'Her research is intimately tied ___ modern quantum mechanics.'", options: ["With", "To", "In", "On"], answer: 1},
+                {q: "Choose option for emphasis: 'Seldom ___ a more compelling argument in contemporary literature.'", options: ["Have I encountered", "I have encountered", "Did I encounter", "Encountered I"], answer: 0},
+                {q: "Complete: 'The management is looking for someone who can operate under ___ pressure.'", options: ["Extreme", "Intense", "High", "Hard"], answer: 1},
+                {q: "Choose stylistic equivalent for 'to cause a delay':", options: ["To hold up", "To protract", "To slow", "To stop"], answer: 1},
+                {q: "Complete binomial phrase: 'After months of negotiations, they reached peace and ___.'", options: ["Quiet", "Calm", "Order", "Silence"], answer: 0},
+                {q: "Choose adjective meaning 'excessively proud':", options: ["Humble", "Haughty", "Modest", "Reserved"], answer: 1},
+                {q: "Complete: 'By the close of the fiscal year, the corporation ___ its restructuring phase entirely.'", options: ["Will complete", "Will have completed", "Completes", "Has completed"], answer: 1}
+            ],
+            'C2': [
+                {q: "Choose the correct advanced idiom: 'Despite the evidence, he continued to ___ ignorance.'", options: ["Feign", "Fain", "Force", "Fake"], answer: 0},
+                {q: "Complete with inversion: 'Not until the contract was thoroughly reviewed ___ realize the hidden liabilities.'", options: ["Did they", "They did", "Had they", "Would they"], answer: 0},
+                {q: "Choose nuanced vocabulary for 'to reduce intensity': 'The intervention helped to ___ escalating tensions.'", options: ["Aggravate", "Assuage", "Provoke", "Instigate"], answer: 1},
+                {q: "Complete advanced conditional: 'Had it not been for the timely intervention, the disaster ___ averted.'", options: ["Would be", "Would have been", "Will be", "Had been"], answer: 1},
+                {q: "Choose academic collocation: 'The hypothesis provoked a profound ___ among the scientific community.'", options: ["Agreement", "Controversy", "Harmony", "Silence"], answer: 1},
+                {q: "Complete with subjunctive: 'It is crucial that the board of directors ___ apprised of modifications.'", options: ["Are", "Be", "Were", "Have been"], answer: 1},
+                {q: "Choose formal synonym for 'pusillanimous':", options: ["Brave", "Cowardly", "Bold", "Generous"], answer: 1},
+                {q: "Complete binomial expression: 'Justice was finally served, clear and ___.'", options: ["Plain", "Simple", "True", "Loud"], answer: 1},
+                {q: "Choose advanced phrasal verb: 'The interrogator managed to ___ the truth from the witness.'", options: ["Wrench", "Throw", "Push", "Pull"], answer: 0},
+                {q: "Complete with rhetorical device: 'Seldom in the annals of corporate history ___ such a flagrant disregard.'", options: ["Has there been", "There has been", "Had been", "Did there be"], answer: 0},
+                {q: "Choose adjective meaning 'abundantly productive':", options: ["Barren", "Prolific", "Sterile", "Finite"], answer: 1},
+                {q: "Complete: 'Much as the proposal has merits, I take ___ at the implication of negligence.'", options: ["Issue", "Umbrage", "Pride", "Notice"], answer: 1},
+                {q: "Choose advanced connector indicating concession: '___ the inherent flaws in design, the prototype performed well.'", options: ["Albeit", "Because", "Unless", "Since"], answer: 0},
+                {q: "Complete causal verb structure: 'The administration managed to ___ the factions into signing a truce.'", options: ["Force", "Cajole", "Let", "Make"], answer: 1},
+                {q: "Choose literary idiom: 'Both parties agreed to start with a clean ___.'", options: ["Sheet", "Slate", "Page", "Board"], answer: 1},
+                {q: "Complete advanced relative: 'The executive committee, several of ___ members opposed the merger, delayed the vote.'", options: ["Who", "Whom", "Whose", "Which"], answer: 1},
+                {q: "Choose precise term for 'subtle difference in meaning':", options: ["Facet", "Nuance", "Outline", "Trait"], answer: 1},
+                {q: "Complete: 'Had macroeconomic indicators been forecasted accurately, the slump ___ mitigated.'", options: ["Could have been", "Can be", "Will be", "Should be"], answer: 0},
+                {q: "Choose formal antonym for 'ephemeral':", options: ["Transient", "Perpetual", "Fleeting", "Brief"], answer: 1},
+                {q: "Complete final overarching sentence: 'By the culmination of the decade, the institute ___ pioneers in global e-learning.'", options: ["Will become", "Will have established itself as", "Becomes", "Became"], answer: 1}
+            ]
+        };
+
+        let currentLevel = '';
+        let currentQuestions = [];
+        let timerInterval;
+        let timeLeft = 1800; // 30 minutes
+
+        function startQuiz(level) {
+            const nameInput = document.getElementById('student-name');
+            const studentName = nameInput.value.trim();
+            
+            if(!studentName) {
+                alert('الرجاء إدخال الاسم الثلاثي أولاً قبل اختيار المستوى.');
+                nameInput.focus();
+                return;
+            }
+
+            currentLevel = level;
+            currentQuestions = questionsData[level];
+            
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('quiz-title-level').innerText = `اختبار تحديد المستوى (${level})`;
+            
+            renderQuestions();
+            startTimer();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            currentQuestions.forEach((item, index) => {
+                let optionsHtml = '';
+                item.options.forEach((opt, optIndex) => {
+                    optionsHtml += `
+                        <label class="option-item">
+                            <input type="radio" name="q${index}" value="${optIndex}">
+                            ${opt}
+                        </label>
+                    `;
+                });
+                container.innerHTML += `
+                    <div class="question-container">
+                        <div class="question-title">${index + 1}. ${item.q}</div>
+                        <div class="options-list">${optionsHtml}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 1800;
+            timerInterval = setInterval(() => {
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                document.getElementById('timer').innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('انتهى الوقت المحدد للاختبار!');
+                    submitQuiz();
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            let score = 0;
+            currentQuestions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                if(selected && parseInt(selected.value) === item.answer) {
+                    score++;
+                }
+            });
+
+            let percentage = Math.round((score / currentQuestions.length) * 100);
+            let grade = '';
+            if(percentage >= 90) grade = 'ممتاز (A)';
+            else if(percentage >= 80) grade = 'جيد جداً (B)';
+            else if(percentage >= 70) grade = 'جيد (C)';
+            else if(percentage >= 60) grade = 'مقبول (D)';
+            else grade = 'راسب / لم يجتز';
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            const studentNameVal = document.getElementById('student-name').value;
+            document.getElementById('result-details').innerHTML = `
+                الطالب: <strong>${studentNameVal}</strong><br>
+                المستوى: <strong>${currentLevel}</strong><br>
+                الإجابات الصحيحة: <strong>${score} من ${currentQuestions.length}</strong><br>
+                النسبة المئوية: <strong>${percentage}%</strong><br>
+                التقدير العام: <strong>${grade}</strong>
+            `;
+
+            // تعبئة الشهادة
+            document.getElementById('cert-name').innerText = studentNameVal;
+            document.getElementById('cert-level').innerText = currentLevel;
+            document.getElementById('cert-score').innerText = percentage;
+            document.getElementById('cert-grade').innerText = grade;
+        }
+
+        function showCertificate() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('certificate-box').style.display = 'block';
+            document.getElementById('print-cert-btn').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
